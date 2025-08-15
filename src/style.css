@@ -1,0 +1,190 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #d6d4f0;
+  font-family: 'Merriweather', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.open-modal-btn {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: none;
+  background: #6c63ff;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.open-modal-btn:hover {
+  background: #574fd6;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 41, 72, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: #201e34;
+  border-radius: 16px;
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-width: 350px;
+  max-width: 500px;
+  width: 90vw;
+  box-shadow: 0 8px 32px rgba(44, 41, 72, 0.3);
+  position: relative;
+  color: #fff;
+  text-align: center;
+  animation: slideDown 0.2s;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.rating-scale {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px dashed #3a3755;
+  background: transparent;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: border 0.2s, background 0.2s, color 0.2s;
+  outline: none;
+}
+
+.rating-btn:hover,
+.rating-btn:focus {
+  border: 2px solid #6c63ff;
+  background: #2c2950;
+  color: #6c63ff;
+}
+
+.rating-btn.selected {
+  background: #6c63ff;
+  color: #fff;
+  border: 2px solid #6c63ff;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #b3b1d1;
+  margin-bottom: 2rem;
+  margin-top: 0.2rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.cancel-btn {
+  background: transparent;
+  border: 1px solid #6c63ff;
+  color: #fff;
+  padding: 0.7rem 2.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #2c2950;
+  color: #6c63ff;
+}
+
+.submit-btn {
+  background: #6c63ff;
+  border: none;
+  color: #fff;
+  padding: 0.7rem 2.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.submit-btn:disabled {
+  background: #3a3755;
+  cursor: not-allowed;
+}
+
+.submit-btn:not(:disabled):hover {
+  background: #574fd6;
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 1.2rem 0.5rem 1rem 0.5rem;
+    min-width: unset;
+    width: 98vw;
+  }
+
+  .rating-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+}
